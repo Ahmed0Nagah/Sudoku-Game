@@ -1,0 +1,62 @@
+## .NET / Visual Studio / Rider / VS Code
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+.idea/
+
+# Test results and coverage
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NuGet / package artifacts
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Miscellaneous
+*.cache
+*.dbmdl
+*.dbproj.schemavote
+*.jfm
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.publish.xml
+*.pfx
+*.publishsettings
+
+# OS files
+.DS_Store
+Thumbs.db
