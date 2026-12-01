@@ -4,7 +4,7 @@ This document describes the shared contract defined in `src/Sudoku.Contracts/` (
 
 ## Governance Rule
 
-`src/Sudoku.Contracts/` is shared between `<MY_NAME>` and `<TEAMMATE_NAME>`. **Any change to `Sudoku.Contracts` requires the agreement and approval of both owners** before merging.
+`src/Sudoku.Contracts/` is shared between `Nagah` and `Gamal`. **Any change to `Sudoku.Contracts` requires the agreement and approval of both owners** before merging.
 
 ## Board Representation
 
