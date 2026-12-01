@@ -59,7 +59,7 @@ Determines whether placing `value` at `(row, col)` is valid according to Sudoku 
 - **Returns:**
   - `true` if `value` is `0` (clearing the cell is always valid).
   - `true` if placing `value` (`1`–`9`) at `(row, col)` creates no duplicate in its row, column, or 3x3 box while ignoring the cell's current content.
-  - `false` otherwise.
+  - `false` if placing `value` (`1`–`9`) creates a duplicate in its row, column, or 3x3 box (never used to indicate invalid input; invalid arguments throw as specified below).
 
 #### `CellPosition[] GetConflicts(int[,] board)`
 
@@ -73,11 +73,34 @@ Finds all non-empty cells on the board that participate in a duplicate in any ro
 Determines whether the board is completely filled and satisfies all Sudoku rules.
 
 - `board`: the 9x9 Sudoku board (`[row, col]`, `0` = empty). Must not be modified.
-- **Returns:** `true` if every cell contains a digit from `1` to `9` and there are no duplicates in any row, column, or 3x3 box; otherwise `false`.
+- **Returns:** `true` if every cell contains a digit from `1` to `9` and there are no duplicates in any row, column, or 3x3 box; `false` if any cell is `0` or the board contains duplicates (never used to indicate invalid input; invalid arguments throw as defined below).
 
 #### `SolveResult Solve(int[,] board)`
 
 Attempts to solve the given Sudoku board without modifying the input array.
 
 - `board`: the 9x9 Sudoku board (`[row, col]`, `0` = empty). Must not be modified.
-- **Returns:** a `SolveResult` where `Solved` indicates whether a solution was found and `Board` is never `null` (containing a solved copy of the board if solvable, or an unchanged copy of the input board if unsolvable).
+- **Returns:** a `SolveResult` where `Solved` indicates whether a solution was found and `Board` is never `null` (containing a solved copy of the board if solvable, or an unchanged copy of the input board if unsolvable, including when a well-formed board already violates Sudoku rules).
+
+## Invalid input and error handling
+
+All four `ISudokuEngine` methods validate their arguments as follows:
+
+| Condition | Exception | `IsValidMove` | `GetConflicts` | `IsComplete` | `Solve` |
+| --- | --- | --- | --- | --- | --- |
+| `board` is `null` | `ArgumentNullException` | Throws | Throws | Throws | Throws |
+| `board.GetLength(0) != 9` or `board.GetLength(1) != 9` | `ArgumentException` | Throws | Throws | Throws | Throws |
+| Any cell in `board` is outside `0..9` | `ArgumentException` | Throws | Throws | Throws | Throws |
+| `row` or `col` is outside `0..8` | `ArgumentOutOfRangeException` | Throws | N/A | N/A | N/A |
+| `value` is outside `0..9` | `ArgumentOutOfRangeException` | Throws | N/A | N/A | N/A |
+
+### Rule-violating boards are valid input
+
+A well-formed 9x9 board whose cells are all in `0..9` is **valid input** even when it violates Sudoku rules (for example, containing duplicate digits in a row, column, or 3x3 box), and **never throws**:
+
+- `IsValidMove` reports `false` when placing `value` (`1`–`9`) creates a duplicate (or `true` when `value` is `0` or creates no duplicate at that cell).
+- `GetConflicts` returns the conflicting non-empty cells in the returned `CellPosition[]`.
+- `IsComplete` returns `false`.
+- `Solve` returns a `SolveResult` with `Solved = false` and `Board` holding an unchanged copy of the input `board`.
+
+Therefore, a `false` return value from `IsValidMove` or `IsComplete` **only ever** means "violates Sudoku rules / not complete", and **never** means "bad input".

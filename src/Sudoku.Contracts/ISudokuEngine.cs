@@ -8,6 +8,16 @@ namespace Sudoku.Contracts;
 /// with zero-based indices (0 to 8), where <c>0</c> denotes an empty cell and <c>1</c>–<c>9</c>
 /// denote placed digits.
 /// No method on <see cref="ISudokuEngine"/> may modify its input <c>board</c> array.
+/// <para>
+/// Invalid input: Every method throws <see cref="System.ArgumentNullException"/> if <c>board</c> is <see langword="null"/>,
+/// and throws <see cref="System.ArgumentException"/> if <c>board</c> is not 9x9 (<c>GetLength(0) != 9</c> or <c>GetLength(1) != 9</c>)
+/// or contains any cell value outside <c>0..9</c>. <see cref="IsValidMove"/> additionally throws
+/// <see cref="System.ArgumentOutOfRangeException"/> if <c>row</c> or <c>col</c> is outside <c>0..8</c>, or if <c>value</c> is outside <c>0..9</c>.
+/// A well-formed board that violates Sudoku rules (duplicate digits) is valid input and never throws:
+/// <see cref="IsValidMove"/> and <see cref="IsComplete"/> only return <see langword="false"/> to report rule violations or incompleteness
+/// (never bad input), <see cref="GetConflicts"/> lists the conflicting cells, and <see cref="Solve"/> returns <c>Solved = false</c>
+/// with an unchanged copy of the input board.
+/// </para>
 /// </remarks>
 public interface ISudokuEngine
 {
@@ -27,6 +37,15 @@ public interface ISudokuEngine
     /// otherwise, <see langword="false"/>.
     /// </returns>
     /// <remarks>No method may modify its input board.</remarks>
+    /// <exception cref="System.ArgumentNullException">Thrown when <paramref name="board"/> is <see langword="null"/>.</exception>
+    /// <exception cref="System.ArgumentException">
+    /// Thrown when <paramref name="board"/> is not 9x9 (<c>GetLength(0) != 9</c> or <c>GetLength(1) != 9</c>)
+    /// or contains any cell value outside <c>0..9</c>.
+    /// </exception>
+    /// <exception cref="System.ArgumentOutOfRangeException">
+    /// Thrown when <paramref name="row"/> or <paramref name="col"/> is outside <c>0..8</c>,
+    /// or when <paramref name="value"/> is outside <c>0..9</c>.
+    /// </exception>
     bool IsValidMove(int[,] board, int row, int col, int value);
 
     /// <summary>
@@ -39,6 +58,11 @@ public interface ISudokuEngine
     /// An array of <see cref="CellPosition"/> values for all non-empty cells involved in a duplicate.
     /// </returns>
     /// <remarks>No method may modify its input board.</remarks>
+    /// <exception cref="System.ArgumentNullException">Thrown when <paramref name="board"/> is <see langword="null"/>.</exception>
+    /// <exception cref="System.ArgumentException">
+    /// Thrown when <paramref name="board"/> is not 9x9 (<c>GetLength(0) != 9</c> or <c>GetLength(1) != 9</c>)
+    /// or contains any cell value outside <c>0..9</c>.
+    /// </exception>
     CellPosition[] GetConflicts(int[,] board);
 
     /// <summary>
@@ -52,6 +76,11 @@ public interface ISudokuEngine
     /// in any row, column, or 3x3 box; otherwise, <see langword="false"/>.
     /// </returns>
     /// <remarks>No method may modify its input board.</remarks>
+    /// <exception cref="System.ArgumentNullException">Thrown when <paramref name="board"/> is <see langword="null"/>.</exception>
+    /// <exception cref="System.ArgumentException">
+    /// Thrown when <paramref name="board"/> is not 9x9 (<c>GetLength(0) != 9</c> or <c>GetLength(1) != 9</c>)
+    /// or contains any cell value outside <c>0..9</c>.
+    /// </exception>
     bool IsComplete(int[,] board);
 
     /// <summary>
@@ -66,5 +95,10 @@ public interface ISudokuEngine
     /// a solved copy of the board if solvable, or an unchanged copy of the input board if unsolvable).
     /// </returns>
     /// <remarks>No method may modify its input board.</remarks>
+    /// <exception cref="System.ArgumentNullException">Thrown when <paramref name="board"/> is <see langword="null"/>.</exception>
+    /// <exception cref="System.ArgumentException">
+    /// Thrown when <paramref name="board"/> is not 9x9 (<c>GetLength(0) != 9</c> or <c>GetLength(1) != 9</c>)
+    /// or contains any cell value outside <c>0..9</c>.
+    /// </exception>
     SolveResult Solve(int[,] board);
 }
