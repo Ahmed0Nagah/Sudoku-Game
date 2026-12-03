@@ -36,6 +36,53 @@ public sealed class CellClickedEventArgs : EventArgs
 }
 
 /// <summary>
+/// Event data for <see cref="SudokuBoardView.DigitEntered"/>.
+/// </summary>
+public sealed class DigitEnteredEventArgs : EventArgs
+{
+    /// <summary>
+    /// Gets the entered digit (1 to 9).
+    /// </summary>
+    public int Digit { get; }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DigitEnteredEventArgs"/> class.
+    /// </summary>
+    /// <param name="digit">The entered digit (1 to 9).</param>
+    public DigitEnteredEventArgs(int digit)
+    {
+        Digit = digit;
+    }
+}
+
+/// <summary>
+/// Event data for <see cref="SudokuBoardView.MoveRequested"/>.
+/// </summary>
+public sealed class MoveRequestedEventArgs : EventArgs
+{
+    /// <summary>
+    /// Gets the requested row delta (-1, 0, or +1).
+    /// </summary>
+    public int RowDelta { get; }
+
+    /// <summary>
+    /// Gets the requested column delta (-1, 0, or +1).
+    /// </summary>
+    public int ColDelta { get; }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MoveRequestedEventArgs"/> class.
+    /// </summary>
+    /// <param name="rowDelta">The row offset.</param>
+    /// <param name="colDelta">The column offset.</param>
+    public MoveRequestedEventArgs(int rowDelta, int colDelta)
+    {
+        RowDelta = rowDelta;
+        ColDelta = colDelta;
+    }
+}
+
+/// <summary>
 /// Passive, double-buffered WinForms control that renders a 9x9 Sudoku grid
 /// and raises <see cref="CellClicked"/> when the user clicks a cell.
 /// </summary>
@@ -65,6 +112,21 @@ public sealed class SudokuBoardView : Control
     public event EventHandler<CellClickedEventArgs>? CellClicked;
 
     /// <summary>
+    /// Occurs when the user presses a digit key (1–9) while the board view has focus.
+    /// </summary>
+    public event EventHandler<DigitEnteredEventArgs>? DigitEntered;
+
+    /// <summary>
+    /// Occurs when the user requests clearing the selected cell via keyboard (0, Delete, or Backspace).
+    /// </summary>
+    public event EventHandler? ClearRequested;
+
+    /// <summary>
+    /// Occurs when the user presses an arrow key while the board view has focus.
+    /// </summary>
+    public event EventHandler<MoveRequestedEventArgs>? MoveRequested;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="SudokuBoardView"/> control.
     /// </summary>
     public SudokuBoardView()
@@ -74,8 +136,10 @@ public sealed class SudokuBoardView : Control
             ControlStyles.AllPaintingInWmPaint
             | ControlStyles.UserPaint
             | ControlStyles.OptimizedDoubleBuffer
-            | ControlStyles.ResizeRedraw,
+            | ControlStyles.ResizeRedraw
+            | ControlStyles.Selectable,
             true);
+        TabStop = true;
         MinimumSize = new Size(360, 360);
         BackColor = SystemColors.Control;
     }
@@ -276,6 +340,98 @@ public sealed class SudokuBoardView : Control
                     g.DrawString(digit.ToString(), digitFont, digitBrush, cellRect, format);
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Takes keyboard focus when clicked with the mouse.
+    /// </summary>
+    /// <param name="e">Mouse event arguments.</param>
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        base.OnMouseDown(e);
+        Focus();
+    }
+
+    /// <summary>
+    /// Marks arrow keys as input keys so they reach <see cref="OnKeyDown"/> instead of moving control focus.
+    /// </summary>
+    /// <param name="keyData">The key data to inspect.</param>
+    /// <returns><see langword="true"/> for arrow keys; otherwise, the base result.</returns>
+    protected override bool IsInputKey(Keys keyData)
+    {
+        switch (keyData & Keys.KeyCode)
+        {
+            case Keys.Up:
+            case Keys.Down:
+            case Keys.Left:
+            case Keys.Right:
+                return true;
+            default:
+                return base.IsInputKey(keyData);
+        }
+    }
+
+    /// <summary>
+    /// Translates digit, clear, and arrow keys into passive view events.
+    /// </summary>
+    /// <param name="e">Key event arguments.</param>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+
+        if (e.Control || e.Alt)
+        {
+            return;
+        }
+
+        Keys key = e.KeyCode;
+        if (key >= Keys.D1 && key <= Keys.D9)
+        {
+            e.Handled = true;
+            e.SuppressKeyPress = true;
+            DigitEntered?.Invoke(this, new DigitEnteredEventArgs((int)(key - Keys.D0)));
+            return;
+        }
+
+        if (key >= Keys.NumPad1 && key <= Keys.NumPad9)
+        {
+            e.Handled = true;
+            e.SuppressKeyPress = true;
+            DigitEntered?.Invoke(this, new DigitEnteredEventArgs((int)(key - Keys.NumPad0)));
+            return;
+        }
+
+        switch (key)
+        {
+            case Keys.Delete:
+            case Keys.Back:
+            case Keys.D0:
+            case Keys.NumPad0:
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                ClearRequested?.Invoke(this, EventArgs.Empty);
+                return;
+            case Keys.Up:
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                MoveRequested?.Invoke(this, new MoveRequestedEventArgs(-1, 0));
+                return;
+            case Keys.Down:
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                MoveRequested?.Invoke(this, new MoveRequestedEventArgs(1, 0));
+                return;
+            case Keys.Left:
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                MoveRequested?.Invoke(this, new MoveRequestedEventArgs(0, -1));
+                return;
+            case Keys.Right:
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                MoveRequested?.Invoke(this, new MoveRequestedEventArgs(0, 1));
+                return;
         }
     }
 
