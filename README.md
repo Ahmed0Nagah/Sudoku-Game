@@ -19,11 +19,16 @@ Both engines implement the shared `ISudokuEngine` interface in `Sudoku.Contracts
 ├── .gitattributes
 ├── docs/
 │   ├── CONTRACT.md                     # Shared contract specification & rules
-│   └── IMPERATIVE_RULES.md             # Paradigm rules for Sudoku.Imperative
-└── src/
-    ├── Sudoku.Contracts/               # Shared C# contract (ISudokuEngine, CellPosition, SolveResult)
-    ├── Sudoku.Imperative/              # Imperative C# engine (ImperativeEngine : ISudokuEngine)
-    └── Sudoku.Functional/              # (To be added) Functional F# engine implementing ISudokuEngine
+│   ├── IMPERATIVE_RULES.md             # Paradigm rules for Sudoku.Imperative
+│   └── PERFORMANCE_NOTES.md            # Imperative solver timings & design notes
+├── src/
+│   ├── Sudoku.Contracts/               # Shared C# contract (ISudokuEngine, CellPosition, SolveResult)
+│   ├── Sudoku.Game/                    # Shared puzzle bank & metadata (references Sudoku.Contracts only)
+│   ├── Sudoku.Imperative/              # Imperative C# engine (ImperativeEngine : ISudokuEngine)
+│   └── Sudoku.Functional/              # (To be added) Functional F# engine implementing ISudokuEngine
+└── tests/
+    ├── Sudoku.Imperative.Tests/        # xUnit tests for Sudoku.Imperative
+    └── Sudoku.Game.Tests/              # xUnit tests for Sudoku.Game & puzzle bank uniqueness
 ```
 
 ## Folder Ownership
@@ -31,8 +36,11 @@ Both engines implement the shared `ISudokuEngine` interface in `Sudoku.Contracts
 | Path | Owner | Notes |
 | --- | --- | --- |
 | `src/Sudoku.Contracts/` | Shared (`Nagah` & `Gamal`) | Changes require agreement and approval from both owners |
+| `src/Sudoku.Game/` | `Nagah` | Imperative/UI owner; depends only on `Sudoku.Contracts` |
 | `src/Sudoku.Imperative/` | `Nagah` | Must follow `docs/IMPERATIVE_RULES.md` |
 | `src/Sudoku.Functional/` | `Gamal` | Functional F# implementation of `ISudokuEngine` |
+| `tests/Sudoku.Imperative.Tests/` | `Nagah` | Unit tests for the imperative engine |
+| `tests/Sudoku.Game.Tests/` | `Nagah` | Unit tests for `Sudoku.Game` puzzle bank |
 | UI project (upcoming C# GUI) | `Nagah` | Consumes `ISudokuEngine` from `Sudoku.Contracts` |
 | `docs/` & root config files | Shared (`Nagah` & `Gamal`) | `docs/IMPERATIVE_RULES.md` applies to `Sudoku.Imperative` |
 
