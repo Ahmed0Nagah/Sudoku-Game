@@ -28,12 +28,14 @@ Both engines implement the shared `ISudokuEngine` interface in `Sudoku.Contracts
 │   ├── Sudoku.Game/                    # Game session, puzzle bank & metadata (references Sudoku.Contracts only)
 │   ├── Sudoku.Imperative/              # Imperative C# engine (ImperativeEngine : ISudokuEngine)
 │   ├── Sudoku.Functional/              # (To be added) Functional F# engine implementing ISudokuEngine
-│   └── Sudoku.UI/                      # (To be added) Playable C# GUI
+│   └── Sudoku.UI/                      # Playable C# WinForms GUI
 └── tests/
     ├── Sudoku.EngineConformance.Tests/ # Shared engine conformance & cross-engine tests
     ├── Sudoku.Imperative.Tests/        # xUnit tests for Sudoku.Imperative
     └── Sudoku.Game.Tests/              # xUnit tests for Sudoku.Game (PuzzleBank & GameSession)
 ```
+
+- `src/Sudoku.UI`: shared GUI; works with any registered `ISudokuEngine`; no Sudoku logic inside.
 
 ## Folder Ownership
 
@@ -45,7 +47,7 @@ Each person edits only their own folders; changes to shared folders (`src/Sudoku
 | `tests/Sudoku.EngineConformance.Tests/` | Shared (`Nagah` & `Gamal`) | Changes require approval from both owners |
 | `src/Sudoku.Imperative/` | `Nagah` | Must follow `docs/IMPERATIVE_RULES.md` |
 | `src/Sudoku.Game/` | `Nagah` | Depends only on `Sudoku.Contracts` |
-| `src/Sudoku.UI/` (upcoming C# GUI) | `Nagah` | Playable C# GUI |
+| `src/Sudoku.UI/` | `Nagah` | Playable C# WinForms GUI |
 | `tests/Sudoku.Imperative.Tests/` | `Nagah` | Unit tests for `Sudoku.Imperative` |
 | `tests/Sudoku.Game.Tests/` | `Nagah` | Unit tests for `Sudoku.Game` |
 | `src/Sudoku.Functional/` (and its tests) | `Gamal` | Functional F# implementation of `ISudokuEngine` |
@@ -72,8 +74,11 @@ dotnet restore
 # Build the entire solution
 dotnet build
 
-# Run tests (once test projects are added)
+# Run tests
 dotnet test
+
+# Run the GUI
+dotnet run --project src/Sudoku.UI
 ```
 
 ## Adding `src/Sudoku.Functional` (`Gamal`)
