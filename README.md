@@ -35,7 +35,7 @@ Both engines implement the shared `ISudokuEngine` interface in `Sudoku.Contracts
     └── Sudoku.Game.Tests/              # xUnit tests for Sudoku.Game (PuzzleBank & GameSession)
 ```
 
-- `src/Sudoku.UI`: shared GUI; works with any registered `ISudokuEngine`; no Sudoku logic inside.
+- `src/Sudoku.UI`: shared GUI; works with any registered `ISudokuEngine`; no Sudoku logic inside (supports mouse selection, on-screen buttons, and keyboard controls `1`–`9`, `0`/`Delete`/`Backspace`, and arrow keys).
 
 ## Folder Ownership
 
