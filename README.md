@@ -1,6 +1,6 @@
 # Sudoku — Functional (F#) vs. Imperative (C#)
 
-A Concepts of Programming Languages university project implementing the same Sudoku solver and playable desktop GUI twice under a single shared .NET contract:
+**Project goal:** implement the same Sudoku solver and playable game twice—Functional F# vs. Imperative C#—to compare the two programming paradigms under a shared contract and GUI.
 
 1. **Imperative C#** (`Sudoku.Imperative`) — implemented by `Nagah`
 2. **Functional F#** (`Sudoku.Functional`) — implemented by `Gamal`
@@ -19,31 +19,36 @@ Both engines implement the shared `ISudokuEngine` interface in `Sudoku.Contracts
 ├── .gitattributes
 ├── docs/
 │   ├── CONTRACT.md                     # Shared contract specification & rules
+│   ├── ENGINE_CONFORMANCE.md           # Shared engine conformance suite guide
 │   ├── GAME_SESSION.md                 # GameSession API & design decisions
 │   ├── IMPERATIVE_RULES.md             # Paradigm rules for Sudoku.Imperative
 │   └── PERFORMANCE_NOTES.md            # Imperative solver timings & design notes
 ├── src/
 │   ├── Sudoku.Contracts/               # Shared C# contract (ISudokuEngine, CellPosition, SolveResult)
-│   ├── Sudoku.Game/                    # Shared game session, puzzle bank & metadata (references Sudoku.Contracts only)
+│   ├── Sudoku.Game/                    # Game session, puzzle bank & metadata (references Sudoku.Contracts only)
 │   ├── Sudoku.Imperative/              # Imperative C# engine (ImperativeEngine : ISudokuEngine)
 │   ├── Sudoku.Functional/              # (To be added) Functional F# engine implementing ISudokuEngine
-│   └── Sudoku.UI/                      # (To be added) Shared C# GUI
+│   └── Sudoku.UI/                      # (To be added) Playable C# GUI
 └── tests/
+    ├── Sudoku.EngineConformance.Tests/ # Shared engine conformance & cross-engine tests
     ├── Sudoku.Imperative.Tests/        # xUnit tests for Sudoku.Imperative
     └── Sudoku.Game.Tests/              # xUnit tests for Sudoku.Game (PuzzleBank & GameSession)
 ```
 
 ## Folder Ownership
 
+Each person edits only their own folders; changes to shared folders (`src/Sudoku.Contracts/` and `tests/Sudoku.EngineConformance.Tests/`) require approval from both owners.
+
 | Path | Owner | Notes |
 | --- | --- | --- |
-| `src/Sudoku.Contracts/` | Shared (`Nagah` & `Gamal`) | Changes require agreement and approval from both owners |
-| `src/Sudoku.Game/` | Co-owned (`Nagah` & `Gamal`) | Shared game state & puzzle bank; changes go through PRs reviewed by the other developer; depends only on `Sudoku.Contracts` |
-| `src/Sudoku.UI/` (upcoming C# GUI) | Co-owned (`Nagah` & `Gamal`) | Shared GUI; changes go through PRs reviewed by the other developer |
-| `tests/Sudoku.Game.Tests/` & UI tests | Co-owned (`Nagah` & `Gamal`) | Shared tests; changes go through PRs reviewed by the other developer |
+| `src/Sudoku.Contracts/` | Shared (`Nagah` & `Gamal`) | Changes require approval from both owners |
+| `tests/Sudoku.EngineConformance.Tests/` | Shared (`Nagah` & `Gamal`) | Changes require approval from both owners |
 | `src/Sudoku.Imperative/` | `Nagah` | Must follow `docs/IMPERATIVE_RULES.md` |
-| `tests/Sudoku.Imperative.Tests/` | `Nagah` | Unit tests for the imperative engine |
-| `src/Sudoku.Functional/` | `Gamal` | Functional F# implementation of `ISudokuEngine` |
+| `src/Sudoku.Game/` | `Nagah` | Depends only on `Sudoku.Contracts` |
+| `src/Sudoku.UI/` (upcoming C# GUI) | `Nagah` | Playable C# GUI |
+| `tests/Sudoku.Imperative.Tests/` | `Nagah` | Unit tests for `Sudoku.Imperative` |
+| `tests/Sudoku.Game.Tests/` | `Nagah` | Unit tests for `Sudoku.Game` |
+| `src/Sudoku.Functional/` (and its tests) | `Gamal` | Functional F# implementation of `ISudokuEngine` |
 | `docs/` & root config files | Shared (`Nagah` & `Gamal`) | `docs/IMPERATIVE_RULES.md` applies to `Sudoku.Imperative` |
 
 ## Prerequisites

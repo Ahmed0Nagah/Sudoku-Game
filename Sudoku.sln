@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sudoku.Game", "src\Sudoku.G
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sudoku.Game.Tests", "tests\Sudoku.Game.Tests\Sudoku.Game.Tests.csproj", "{154EFDBE-94EE-4114-8F16-4EA73BDAD5C9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sudoku.EngineConformance.Tests", "tests\Sudoku.EngineConformance.Tests\Sudoku.EngineConformance.Tests.csproj", "{AB286CE2-5C8F-4249-9891-44840BE2BE4E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -87,6 +89,18 @@ Global
 		{154EFDBE-94EE-4114-8F16-4EA73BDAD5C9}.Release|x64.Build.0 = Release|Any CPU
 		{154EFDBE-94EE-4114-8F16-4EA73BDAD5C9}.Release|x86.ActiveCfg = Release|Any CPU
 		{154EFDBE-94EE-4114-8F16-4EA73BDAD5C9}.Release|x86.Build.0 = Release|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Debug|x64.Build.0 = Debug|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Debug|x86.Build.0 = Debug|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Release|x64.ActiveCfg = Release|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Release|x64.Build.0 = Release|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Release|x86.ActiveCfg = Release|Any CPU
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -97,5 +111,6 @@ Global
 		{07408A2A-EE3B-4F18-AFEB-6776617FD119} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{CF98F88F-4BCC-418B-B30A-CE94B2BCC3F6} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{154EFDBE-94EE-4114-8F16-4EA73BDAD5C9} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{AB286CE2-5C8F-4249-9891-44840BE2BE4E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal
