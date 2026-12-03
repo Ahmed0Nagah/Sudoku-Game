@@ -25,3 +25,4 @@ All source code inside the `Sudoku.Imperative` project must follow a strict impe
 - **Never mutate the caller's input `board`**: none of the `ISudokuEngine` methods (`IsValidMove`, `GetConflicts`, `IsComplete`, `Solve`) may modify the `int[,]` array passed in by the caller.
 - **Work on an internal copy**: whenever an algorithm needs to mutate board state (such as `Solve`), copy the input `int[,]` into a newly allocated internal working array first and perform all in-place modifications exclusively on that copy.
 - If a board is unsolvable, `Solve` must still return a newly allocated unchanged copy of the input board (never `null` and never the caller's original array reference if mutation could later occur—returning a fresh copy keeps caller state isolated).
+- **Block bodies and index loops**: all methods in `Sudoku.Imperative` use block bodies (no expression-bodied members), and `foreach` is not used (plain `for`/`while` loops only).
