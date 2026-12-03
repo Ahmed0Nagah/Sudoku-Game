@@ -11,19 +11,53 @@ public sealed class ImperativeEngine : ISudokuEngine
     /// <inheritdoc />
     public bool IsValidMove(int[,] board, int row, int col, int value)
     {
-        throw new NotImplementedException();
+        BoardUtil.ValidateBoard(board);
+        BoardUtil.ValidatePosition(row, col);
+        BoardUtil.ValidateValue(value);
+
+        if (value == 0)
+        {
+            return true;
+        }
+
+        return RuleChecker.CanPlace(board, row, col, value);
     }
 
     /// <inheritdoc />
     public CellPosition[] GetConflicts(int[,] board)
     {
-        throw new NotImplementedException();
+        BoardUtil.ValidateBoard(board);
+        return RuleChecker.FindConflicts(board);
     }
 
     /// <inheritdoc />
     public bool IsComplete(int[,] board)
     {
-        throw new NotImplementedException();
+        BoardUtil.ValidateBoard(board);
+
+        for (int row = 0; row < BoardUtil.Size; row++)
+        {
+            for (int col = 0; col < BoardUtil.Size; col++)
+            {
+                if (board[row, col] == 0)
+                {
+                    return false;
+                }
+            }
+        }
+
+        for (int row = 0; row < BoardUtil.Size; row++)
+        {
+            for (int col = 0; col < BoardUtil.Size; col++)
+            {
+                if (RuleChecker.HasConflict(board, row, col))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     /// <inheritdoc />

@@ -19,6 +19,11 @@ internal static class BoardUtil
     internal const int BoxSize = 3;
 
     /// <summary>
+    /// The largest valid digit on a Sudoku board.
+    /// </summary>
+    internal const int MaxDigit = 9;
+
+    /// <summary>
     /// Validates that <paramref name="board"/> is non-null, has dimensions 9x9,
     /// and contains only cell values from 0 to 9. Duplicate digits are allowed.
     /// </summary>
@@ -43,10 +48,10 @@ internal static class BoardUtil
             for (int col = 0; col < Size; col++)
             {
                 int cell = board[row, col];
-                if (cell < 0 || cell > Size)
+                if (cell < 0 || cell > MaxDigit)
                 {
                     throw new ArgumentException(
-                        $"Board cell at row {row}, col {col} has invalid value {cell}; expected 0..9.",
+                        $"Board cell at row {row}, col {col} has invalid value {cell}; expected 0..{MaxDigit}.",
                         nameof(board));
                 }
             }
@@ -89,12 +94,12 @@ internal static class BoardUtil
     /// </exception>
     internal static void ValidateValue(int value)
     {
-        if (value < 0 || value > Size)
+        if (value < 0 || value > MaxDigit)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(value),
                 value,
-                "Cell value must be between 0 and 9.");
+                $"Cell value must be between 0 and {MaxDigit}.");
         }
     }
 
