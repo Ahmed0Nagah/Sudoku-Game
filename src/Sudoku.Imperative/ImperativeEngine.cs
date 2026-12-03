@@ -63,6 +63,20 @@ public sealed class ImperativeEngine : ISudokuEngine
     /// <inheritdoc />
     public SolveResult Solve(int[,] board)
     {
-        throw new NotImplementedException();
+        BoardUtil.ValidateBoard(board);
+
+        CellPosition[] conflicts = RuleChecker.FindConflicts(board);
+        if (conflicts.Length > 0)
+        {
+            return new SolveResult(false, BoardUtil.CopyBoard(board));
+        }
+
+        int[,] work = BoardUtil.CopyBoard(board);
+        if (Solver.TrySolveInPlace(work))
+        {
+            return new SolveResult(true, work);
+        }
+
+        return new SolveResult(false, BoardUtil.CopyBoard(board));
     }
 }
