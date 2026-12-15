@@ -8,26 +8,12 @@ using Sudoku.Contracts;
 
 namespace Sudoku.UI;
 
-/// <summary>
-/// Event data for <see cref="SudokuBoardView.CellClicked"/>.
-/// </summary>
 public sealed class CellClickedEventArgs : EventArgs
 {
-    /// <summary>
-    /// Gets the zero-based row index (0 to 8) of the clicked cell.
-    /// </summary>
     public int Row { get; }
 
-    /// <summary>
-    /// Gets the zero-based column index (0 to 8) of the clicked cell.
-    /// </summary>
     public int Col { get; }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CellClickedEventArgs"/> class.
-    /// </summary>
-    /// <param name="row">The zero-based row index (0 to 8).</param>
-    /// <param name="col">The zero-based column index (0 to 8).</param>
     public CellClickedEventArgs(int row, int col)
     {
         Row = row;
@@ -35,46 +21,22 @@ public sealed class CellClickedEventArgs : EventArgs
     }
 }
 
-/// <summary>
-/// Event data for <see cref="SudokuBoardView.DigitEntered"/>.
-/// </summary>
 public sealed class DigitEnteredEventArgs : EventArgs
 {
-    /// <summary>
-    /// Gets the entered digit (1 to 9).
-    /// </summary>
     public int Digit { get; }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DigitEnteredEventArgs"/> class.
-    /// </summary>
-    /// <param name="digit">The entered digit (1 to 9).</param>
     public DigitEnteredEventArgs(int digit)
     {
         Digit = digit;
     }
 }
 
-/// <summary>
-/// Event data for <see cref="SudokuBoardView.MoveRequested"/>.
-/// </summary>
 public sealed class MoveRequestedEventArgs : EventArgs
 {
-    /// <summary>
-    /// Gets the requested row delta (-1, 0, or +1).
-    /// </summary>
     public int RowDelta { get; }
 
-    /// <summary>
-    /// Gets the requested column delta (-1, 0, or +1).
-    /// </summary>
     public int ColDelta { get; }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="MoveRequestedEventArgs"/> class.
-    /// </summary>
-    /// <param name="rowDelta">The row offset.</param>
-    /// <param name="colDelta">The column offset.</param>
     public MoveRequestedEventArgs(int rowDelta, int colDelta)
     {
         RowDelta = rowDelta;
@@ -82,10 +44,6 @@ public sealed class MoveRequestedEventArgs : EventArgs
     }
 }
 
-/// <summary>
-/// Passive, double-buffered WinForms control that renders a 9x9 Sudoku grid
-/// and raises <see cref="CellClicked"/> when the user clicks a cell.
-/// </summary>
 public sealed class SudokuBoardView : Control
 {
     private const int GridSize = 9;
@@ -106,29 +64,14 @@ public sealed class SudokuBoardView : Control
     private bool[,] _conflicts = new bool[GridSize, GridSize];
     private (int Row, int Col)? _selectedCell;
 
-    /// <summary>
-    /// Occurs when the user clicks a cell inside the 9x9 Sudoku board.
-    /// </summary>
     public event EventHandler<CellClickedEventArgs>? CellClicked;
 
-    /// <summary>
-    /// Occurs when the user presses a digit key (1–9) while the board view has focus.
-    /// </summary>
     public event EventHandler<DigitEnteredEventArgs>? DigitEntered;
 
-    /// <summary>
-    /// Occurs when the user requests clearing the selected cell via keyboard (0, Delete, or Backspace).
-    /// </summary>
     public event EventHandler? ClearRequested;
 
-    /// <summary>
-    /// Occurs when the user presses an arrow key while the board view has focus.
-    /// </summary>
     public event EventHandler<MoveRequestedEventArgs>? MoveRequested;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SudokuBoardView"/> control.
-    /// </summary>
     public SudokuBoardView()
     {
         DoubleBuffered = true;
@@ -144,12 +87,6 @@ public sealed class SudokuBoardView : Control
         BackColor = SystemColors.Control;
     }
 
-    /// <summary>
-    /// Gets or sets the currently selected cell coordinate, or <see langword="null"/> if none is selected.
-    /// </summary>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// Thrown when setting a coordinate with <c>Row</c> or <c>Col</c> outside 0..8.
-    /// </exception>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public (int Row, int Col)? SelectedCell
@@ -176,19 +113,6 @@ public sealed class SudokuBoardView : Control
         }
     }
 
-    /// <summary>
-    /// Replaces the displayed board state, given-cell mask, and conflict highlights, then schedules a repaint.
-    /// </summary>
-    /// <param name="board">A 9x9 array of digits (0 = empty, 1–9 = placed digit).</param>
-    /// <param name="givens">A 9x9 boolean mask identifying fixed puzzle givens.</param>
-    /// <param name="conflicts">Positions of cells currently involved in conflicts.</param>
-    /// <exception cref="ArgumentNullException">
-    /// Thrown when <paramref name="board"/>, <paramref name="givens"/>, or <paramref name="conflicts"/> is <see langword="null"/>.
-    /// </exception>
-    /// <exception cref="ArgumentException">
-    /// Thrown when <paramref name="board"/> or <paramref name="givens"/> is not 9x9, a board value is outside 0..9,
-    /// or a conflict coordinate is outside 0..8.
-    /// </exception>
     public void SetState(int[,] board, bool[,] givens, CellPosition[] conflicts)
     {
         ArgumentNullException.ThrowIfNull(board);
@@ -244,10 +168,6 @@ public sealed class SudokuBoardView : Control
         Invalidate();
     }
 
-    /// <summary>
-    /// Paints the square 9x9 grid, selection highlight, box dividers, and centered cell digits.
-    /// </summary>
-    /// <param name="e">Paint event arguments.</param>
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);
@@ -343,21 +263,12 @@ public sealed class SudokuBoardView : Control
         }
     }
 
-    /// <summary>
-    /// Takes keyboard focus when clicked with the mouse.
-    /// </summary>
-    /// <param name="e">Mouse event arguments.</param>
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);
         Focus();
     }
 
-    /// <summary>
-    /// Marks arrow keys as input keys so they reach <see cref="OnKeyDown"/> instead of moving control focus.
-    /// </summary>
-    /// <param name="keyData">The key data to inspect.</param>
-    /// <returns><see langword="true"/> for arrow keys; otherwise, the base result.</returns>
     protected override bool IsInputKey(Keys keyData)
     {
         switch (keyData & Keys.KeyCode)
@@ -372,10 +283,6 @@ public sealed class SudokuBoardView : Control
         }
     }
 
-    /// <summary>
-    /// Translates digit, clear, and arrow keys into passive view events.
-    /// </summary>
-    /// <param name="e">Key event arguments.</param>
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
@@ -435,10 +342,6 @@ public sealed class SudokuBoardView : Control
         }
     }
 
-    /// <summary>
-    /// Raises <see cref="CellClicked"/> when the user clicks inside a cell on the board.
-    /// </summary>
-    /// <param name="e">Mouse event arguments.</param>
     protected override void OnMouseClick(MouseEventArgs e)
     {
         base.OnMouseClick(e);

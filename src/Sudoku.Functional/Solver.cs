@@ -4,15 +4,8 @@ using Sudoku.Contracts;
 
 namespace Sudoku.Functional;
 
-/// <summary>
-/// Pure recursive functional Sudoku solver using Minimum Remaining Values (MRV) candidate ordering.
-/// </summary>
 internal static class Solver
 {
-    /// <summary>
-    /// Recursively searches for a valid completion of <paramref name="board"/> without mutating state.
-    /// Returns the solved <see cref="ImmutableBoard"/>, or <see langword="null"/> if unsolvable.
-    /// </summary>
     internal static ImmutableBoard? Solve(ImmutableBoard board)
     {
         var nextEmpty = ImmutableBoard.AllPositions

@@ -3,9 +3,6 @@ using System.Collections.Generic;
 
 namespace Sudoku.Game;
 
-/// <summary>
-/// Provides access to the built-in curated bank of Sudoku puzzles.
-/// </summary>
 public static class PuzzleBank
 {
     private static readonly PuzzleInfo[] s_puzzles = new PuzzleInfo[]
@@ -27,16 +24,8 @@ public static class PuzzleBank
         new PuzzleInfo("hard-5", Difficulty.Hard, "...68..35.....2..84..3....7.2..9....3...1....6712..3.........46...8.1...5.3....8."),
     };
 
-    /// <summary>
-    /// Gets all built-in puzzles in the bank.
-    /// </summary>
     public static IReadOnlyList<PuzzleInfo> All { get; } = Array.AsReadOnly(s_puzzles);
 
-    /// <summary>
-    /// Returns all puzzles matching the specified <paramref name="difficulty"/>.
-    /// </summary>
-    /// <param name="difficulty">The difficulty level to filter by.</param>
-    /// <returns>An array of matching <see cref="PuzzleInfo"/> entries.</returns>
     public static PuzzleInfo[] GetByDifficulty(Difficulty difficulty)
     {
         List<PuzzleInfo> matches = new List<PuzzleInfo>();
@@ -51,11 +40,6 @@ public static class PuzzleBank
         return matches.ToArray();
     }
 
-    /// <summary>
-    /// Finds a puzzle by its unique identifier, or returns <see langword="null"/> if not found.
-    /// </summary>
-    /// <param name="id">The puzzle identifier (for example, <c>"easy-1"</c>).</param>
-    /// <returns>The matching <see cref="PuzzleInfo"/>, or <see langword="null"/> when no puzzle matches <paramref name="id"/>.</returns>
     public static PuzzleInfo? FindById(string id)
     {
         if (string.IsNullOrEmpty(id))

@@ -3,9 +3,6 @@ using System.Linq;
 
 namespace Sudoku.Functional;
 
-/// <summary>
-/// Pure boundary validation helpers enforcing the <see cref="Sudoku.Contracts.ISudokuEngine"/> contract.
-/// </summary>
 internal static class BoardValidation
 {
     internal static void ValidateBoard(int[,] board)

@@ -6,10 +6,6 @@ using Sudoku.Game;
 
 namespace Sudoku.UI;
 
-/// <summary>
-/// Main application window hosting the engine/puzzle selectors, Sudoku board view,
-/// digit/action controls, and status bar.
-/// </summary>
 public sealed class MainForm : Form
 {
     private const int GridSize = 9;
@@ -26,9 +22,6 @@ public sealed class MainForm : Form
 
     private bool _winAnnounced;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="MainForm"/> class and starts the default Easy game.
-    /// </summary>
     public MainForm()
     {
         AutoScaleMode = AutoScaleMode.Dpi;

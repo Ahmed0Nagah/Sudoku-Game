@@ -6,9 +6,6 @@ using Sudoku.Contracts;
 
 namespace Sudoku.Functional;
 
-/// <summary>
-/// Immutable 9x9 Sudoku board backed by a flat <see cref="ImmutableArray{T}"/> of 81 cells.
-/// </summary>
 internal sealed record ImmutableBoard(ImmutableArray<int> Cells)
 {
     internal const int Size = 9;
@@ -63,10 +60,6 @@ internal sealed record ImmutableBoard(ImmutableArray<int> Cells)
             })
             .ToImmutableArray();
 
-    /// <summary>
-    /// Returns all peer positions sharing a row, column, or 3x3 box with (<paramref name="row"/>, <paramref name="col"/>),
-    /// excluding the cell itself.
-    /// </summary>
     internal static ImmutableArray<CellPosition> PeerPositions(int row, int col) =>
         PeerLookup[row * Size + col];
 
@@ -81,9 +74,6 @@ internal sealed record ImmutableBoard(ImmutableArray<int> Cells)
         return new ImmutableBoard(cells);
     }
 
-    /// <summary>
-    /// Materializes a fresh 9x9 <c>int[,]</c> at the <see cref="ISudokuEngine"/> contract boundary.
-    /// </summary>
     internal int[,] ToArray()
     {
         int[,] result = new int[Size, Size];
