@@ -4,6 +4,7 @@
     <ProjectReference Include="..\Sudoku.Contracts\Sudoku.Contracts.csproj" />
     <ProjectReference Include="..\Sudoku.Game\Sudoku.Game.csproj" />
     <ProjectReference Include="..\Sudoku.Imperative\Sudoku.Imperative.csproj" />
+    <ProjectReference Include="..\Sudoku.Functional\Sudoku.Functional.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

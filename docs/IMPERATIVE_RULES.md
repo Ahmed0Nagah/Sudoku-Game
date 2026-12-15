@@ -1,6 +1,6 @@
 # Imperative Paradigm Rules (`Sudoku.Imperative`)
 
-All source code inside the `Sudoku.Imperative` project must follow a strict imperative programming style in C#. These constraints ensure a clear contrast with the functional F# implementation while satisfying the shared `ISudokuEngine` contract.
+All source code inside the `Sudoku.Imperative` project must follow a strict imperative programming style in C#. These constraints ensure a clear contrast with the functional C# implementation while satisfying the shared `ISudokuEngine` contract.
 
 ## Allowed
 

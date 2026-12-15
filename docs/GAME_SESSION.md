@@ -1,6 +1,6 @@
 # Shared Game Session (`Sudoku.Game`)
 
-`GameSession` manages the active Sudoku board, fixed given cells, move placement rules, hints, reset, and solution display on top of `ISudokuEngine` and `PuzzleBank`. It lets the shared UI work identically with either engine implementation (`ImperativeEngine` or the F# functional engine).
+`GameSession` manages the active Sudoku board, fixed given cells, move placement rules, hints, reset, and solution display on top of `ISudokuEngine` and `PuzzleBank`. It lets the shared UI work identically with either engine implementation (`ImperativeEngine` or `FunctionalEngine`).
 
 ## Public API
 
