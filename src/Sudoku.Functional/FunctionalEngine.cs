@@ -7,8 +7,8 @@ public sealed class FunctionalEngine : ISudokuEngine
     public bool IsValidMove(int[,] board, int row, int col, int value)
     {
         ImmutableBoard immutable = ImmutableBoard.FromArray(board);
-        BoardValidation.ValidatePosition(row, col);
-        BoardValidation.ValidateValue(value);
+        BoardValidation.ThrowIfInvalid(
+            BoardValidation.CheckPosition(row, col) ?? BoardValidation.CheckValue(value));
 
         return SudokuRules.CanPlace(immutable, row, col, value);
     }

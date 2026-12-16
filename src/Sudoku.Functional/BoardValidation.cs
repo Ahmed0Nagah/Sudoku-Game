@@ -5,52 +5,51 @@ namespace Sudoku.Functional;
 
 internal static class BoardValidation
 {
-    internal static void ValidateBoard(int[,] board)
+    internal static Exception? CheckBoard(int[,]? board) =>
+        board switch
+        {
+            null => new ArgumentNullException(nameof(board)),
+            _ when board.GetLength(0) != ImmutableBoard.Size || board.GetLength(1) != ImmutableBoard.Size =>
+                new ArgumentException(
+                    $"Board must have dimensions {ImmutableBoard.Size}x{ImmutableBoard.Size}, " +
+                    $"but was {board.GetLength(0)}x{board.GetLength(1)}.",
+                    nameof(board)),
+            _ => ImmutableBoard.AllPositions
+                .Select(pos => (pos, value: board[pos.Row, pos.Col]))
+                .Where(cell => cell.value < 0 || cell.value > ImmutableBoard.MaxDigit)
+                .Select(cell => (Exception)new ArgumentException(
+                    $"Board cell at row {cell.pos.Row}, col {cell.pos.Col} has invalid value " +
+                    $"{cell.value}; expected 0..{ImmutableBoard.MaxDigit}.",
+                    nameof(board)))
+                .FirstOrDefault(),
+        };
+
+    internal static Exception? CheckPosition(int row, int col) =>
+        (row, col) switch
+        {
+            (< 0 or >= ImmutableBoard.Size, _) =>
+                new ArgumentOutOfRangeException(nameof(row), row, "Row index must be between 0 and 8."),
+            (_, < 0 or >= ImmutableBoard.Size) =>
+                new ArgumentOutOfRangeException(nameof(col), col, "Column index must be between 0 and 8."),
+            _ => null,
+        };
+
+    internal static Exception? CheckValue(int value) =>
+        value switch
+        {
+            < 0 or > ImmutableBoard.MaxDigit =>
+                new ArgumentOutOfRangeException(
+                    nameof(value),
+                    value,
+                    $"Cell value must be between 0 and {ImmutableBoard.MaxDigit}."),
+            _ => null,
+        };
+
+    internal static void ThrowIfInvalid(Exception? error)
     {
-        ArgumentNullException.ThrowIfNull(board);
-
-        if (board.GetLength(0) != ImmutableBoard.Size || board.GetLength(1) != ImmutableBoard.Size)
+        if (error is not null)
         {
-            throw new ArgumentException(
-                $"Board must have dimensions {ImmutableBoard.Size}x{ImmutableBoard.Size}, " +
-                $"but was {board.GetLength(0)}x{board.GetLength(1)}.",
-                nameof(board));
-        }
-
-        var invalidCell = ImmutableBoard.AllPositions
-            .Select(pos => (pos, value: board[pos.Row, pos.Col]))
-            .FirstOrDefault(cell => cell.value < 0 || cell.value > ImmutableBoard.MaxDigit);
-
-        if (invalidCell.value < 0 || invalidCell.value > ImmutableBoard.MaxDigit)
-        {
-            throw new ArgumentException(
-                $"Board cell at row {invalidCell.pos.Row}, col {invalidCell.pos.Col} has invalid value " +
-                $"{invalidCell.value}; expected 0..{ImmutableBoard.MaxDigit}.",
-                nameof(board));
-        }
-    }
-
-    internal static void ValidatePosition(int row, int col)
-    {
-        if (row < 0 || row >= ImmutableBoard.Size)
-        {
-            throw new ArgumentOutOfRangeException(nameof(row), row, "Row index must be between 0 and 8.");
-        }
-
-        if (col < 0 || col >= ImmutableBoard.Size)
-        {
-            throw new ArgumentOutOfRangeException(nameof(col), col, "Column index must be between 0 and 8.");
-        }
-    }
-
-    internal static void ValidateValue(int value)
-    {
-        if (value < 0 || value > ImmutableBoard.MaxDigit)
-        {
-            throw new ArgumentOutOfRangeException(
-                nameof(value),
-                value,
-                $"Cell value must be between 0 and {ImmutableBoard.MaxDigit}.");
+            throw error;
         }
     }
 }

@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Sudoku.Contracts;
@@ -27,21 +25,6 @@ internal sealed record ImmutableBoard(ImmutableArray<int> Cells)
     internal ImmutableBoard WithCell(CellPosition pos, int value) =>
         WithCell(pos.Row, pos.Col, value);
 
-    internal IEnumerable<int> RowValues(int row) =>
-        Enumerable.Range(0, Size).Select(col => Get(row, col));
-
-    internal IEnumerable<int> ColumnValues(int col) =>
-        Enumerable.Range(0, Size).Select(row => Get(row, col));
-
-    internal IEnumerable<int> BoxValues(int row, int col)
-    {
-        int boxRow = (row / BoxSize) * BoxSize;
-        int boxCol = (col / BoxSize) * BoxSize;
-
-        return Enumerable.Range(boxRow, BoxSize)
-            .SelectMany(r => Enumerable.Range(boxCol, BoxSize).Select(c => Get(r, c)));
-    }
-
     private static readonly ImmutableArray<ImmutableArray<CellPosition>> PeerLookup =
         AllPositions
             .Select(origin =>
@@ -65,7 +48,7 @@ internal sealed record ImmutableBoard(ImmutableArray<int> Cells)
 
     internal static ImmutableBoard FromArray(int[,] board)
     {
-        BoardValidation.ValidateBoard(board);
+        BoardValidation.ThrowIfInvalid(BoardValidation.CheckBoard(board));
 
         ImmutableArray<int> cells = AllPositions
             .Select(pos => board[pos.Row, pos.Col])
